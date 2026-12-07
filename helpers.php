@@ -88,9 +88,7 @@ function getFob($location = null, $fobberCount = 10){
     return $resultObj;
 }
 
-function cacheMemberStats($location, $json){
-    // check for good file to save in
-//    if (!is_file($location) || !is_writable($location)) {
+function cacheData($location, $json, $type){
     if ( !is_writable(dirname($location))) {
         error_log("ERROR can't save json for membership!");
         return false;
@@ -100,7 +98,7 @@ function cacheMemberStats($location, $json){
     }
 }
 
-function readMemberStatsCache($location){
+function readData($location){
     if (is_file($location)){
         return file_get_contents($location);
     } else {
@@ -108,6 +106,6 @@ function readMemberStatsCache($location){
     }
 }
 
-function retrieveMemberStatsFromRemote($url){
+function retrieveDataFromRemote($url){
     return file_get_contents($url);
 }

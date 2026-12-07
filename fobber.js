@@ -21,7 +21,8 @@ function getRecentFobs() {
             console.log('error: ' + err);
         });
 
-}/**
+}
+/**
  * Do AJAX call and then make callback to displayFobEvents() with results
  */
 function getRecentMembers() {
@@ -45,9 +46,30 @@ function getRecentMembers() {
         });
 
 }
+function getRecentEvents() {
+
+    // huge thanks to https://howtocreateapps.com/fetch-and-display-json-html-javascript/ !!
+    fetch('ajax.php?events=1')
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+            displayEvents(data);
+        })
+        .catch(function (err) {
+            // Ahh!  Error! Print it to the page so admins know
+            let mainContainer = document.getElementById("eventsInner");
+            mainContainer.innerHTML = '';
+            let div = document.createElement("div");
+            div.innerHTML = 'Error: ' + err;
+            mainContainer.prepend(div);
+            console.log('error: ' + err);
+        });
+
+}
 
 function cacheMembershipJson(){
-    fetch('ajax.php?fetch_membership=1').then(r => console.log("membership cached"));
+    fetch('ajax.php?repopulate_cache=1').then(r => console.log("membership cached"));
 }
 
 /**
@@ -62,6 +84,42 @@ function cacheMembershipJson(){
 function displayMembers(data){
     // erase prior fobs
     let mainContainer = document.getElementById("membersInner");
+    mainContainer.innerHTML = '';
+
+    // update DOM with new fob events
+    let div;
+    if (data.total_door_access) {
+
+        div = document.createElement("div");
+        div.innerHTML = "Vetted: " + data.total_vetted + "";
+        mainContainer.prepend(div);
+
+        div = document.createElement("div");
+        div.innerHTML = "Regular: " + data.total_not_vetted + "";
+        mainContainer.prepend(div);
+
+        div = document.createElement("div");
+        div.innerHTML = "Total: " + data.total_membership + "";
+        mainContainer.prepend(div);
+
+    } else {
+        let div = document.createElement("div");
+        div.innerHTML = 'Error: ' + JSON.stringify(data);
+        mainContainer.prepend(div);
+    }
+}
+/**
+ * given a previous time, return a relative human time from now
+ * thanks to https://stackoverflow.com/a/6109105
+ * @param int previous in epoch seconds - NOT epoch ms!!
+ * @returns {string}
+ * {"total_door_access":161,"total_free":3,
+ * "total_membership":158,"total_need_onboarding":0,"total_not_vetted":36,"total_paused":64,"total_vetted":58}
+ */
+
+function displayEvents(data){
+    // erase prior fobs
+    let mainContainer = document.getElementById("eventsInner");
     mainContainer.innerHTML = '';
 
     // update DOM with new fob events

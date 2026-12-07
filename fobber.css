@@ -38,7 +38,15 @@ h1 {
     font-size: 20pt;
     text-shadow: 0em 0em 0.2em yellow,   0em 0em 0.2em red,  0em 0em 0.2em yellow;
 }
-#members {
+#fobs, #members {
     float: right;
+
+}
+#members {
     margin-top:-21px;
+}
+#events {
+    width: 600px;
+    background: red;
+    float: left;
 }
