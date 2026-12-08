@@ -17,7 +17,7 @@ body {
     height: 90%;
     z-index: -10;
 }
-h1 {
+h1, #events {
     color: white;
 }
 #recentFobs div, #membersInner div {
@@ -47,6 +47,5 @@ h1 {
 }
 #events {
     width: 600px;
-    background: red;
     float: left;
 }

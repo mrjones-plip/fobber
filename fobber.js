@@ -28,7 +28,7 @@ function getRecentFobs() {
 function getRecentMembers() {
 
     // huge thanks to https://howtocreateapps.com/fetch-and-display-json-html-javascript/ !!
-    fetch('ajax.php?membership=1')
+    fetch('ajax.php?membership_and_events=1')
         .then(function (response) {
             return response.json();
         })
@@ -49,7 +49,7 @@ function getRecentMembers() {
 function getRecentEvents() {
 
     // huge thanks to https://howtocreateapps.com/fetch-and-display-json-html-javascript/ !!
-    fetch('ajax.php?events=1')
+    fetch('ajax.php?membership_and_events=1')
         .then(function (response) {
             return response.json();
         })
@@ -119,24 +119,39 @@ function displayMembers(data){
 
 function displayEvents(data){
     // erase prior fobs
-    let mainContainer = document.getElementById("eventsInner");
+    const mainContainer = document.getElementById("eventsInner");
     mainContainer.innerHTML = '';
 
     // update DOM with new fob events
     let div;
-    if (data.total_door_access) {
+    if (data.discord_events) {
 
-        div = document.createElement("div");
-        div.innerHTML = "Vetted: " + data.total_vetted + "";
-        mainContainer.prepend(div);
 
-        div = document.createElement("div");
-        div.innerHTML = "Regular: " + data.total_not_vetted + "";
-        mainContainer.prepend(div);
-
-        div = document.createElement("div");
-        div.innerHTML = "Total: " + data.total_membership + "";
-        mainContainer.prepend(div);
+        const events = data.discord_events;
+        events.sort((b, a) => a.start_time.localeCompare(b.start_time));
+        const objectCount = Object.keys(events).length;
+        for (let i = 0; i < objectCount; i++) {
+            // create a new div, populate it, add it to the DOM
+            const div = document.createElement("div");
+            
+            // time is hard, k?
+            const date = new Date(events[i].start_time);
+            let tmpTime = date.toLocaleString('en-US', { timeZone: 'America/Tijuana' }).split(" ")
+            tmpTime = tmpTime[1].split(":")[0] + ":" + tmpTime[1].split(":")[1] + " " + tmpTime[2];
+            const tmpDate = date.toDateString().split(" ");
+            const eventDate =  tmpDate[0] + " " + tmpDate[1] + " " + tmpDate[2] + ", " + tmpTime;
+            
+            const title = "<h3>" + 
+                    events[i].name + 
+                    " (" + 
+                    eventDate + 
+                    ")" + 
+                    "</h3> ";
+            div.innerHTML = title + events[i].description;
+            mainContainer.prepend(div);
+            
+        }
+        refreshCount++;
 
     } else {
         let div = document.createElement("div");
@@ -244,6 +259,7 @@ getRecentFobs();
 window.setInterval(function(){
     getRecentFobs();
     getRecentMembers();
+    getRecentEvents();
 }, 1000);
 window.setInterval(function(){
     cacheMembershipJson();

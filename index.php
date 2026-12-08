@@ -29,7 +29,7 @@ if (isset($_POST) && sizeof($_POST)>0){
 <html>
     <head>
         <title>Recent Fobs</title>
-        <meta http-equiv="refresh" content="3">
+        <!--<meta http-equiv="refresh" content="3">-->
     </head>
 
     <body>

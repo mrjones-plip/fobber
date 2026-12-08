@@ -88,12 +88,12 @@ function getFob($location = null, $fobberCount = 10){
     return $resultObj;
 }
 
-function cacheData($location, $json, $type){
+function cacheData($location, $json){
     if ( !is_writable(dirname($location))) {
-        error_log("ERROR can't save json for membership!");
+        error_log("ERROR can't save json for membership+events!");
         return false;
     } else {
-        error_log(" saving json for membership!");
+        error_log(" saving json for membership+events!");
         return file_put_contents($location, $json);
     }
 }
