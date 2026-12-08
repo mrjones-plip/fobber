@@ -20,6 +20,16 @@ body {
 h1, #events {
     color: white;
 }
+}
+h1 {
+    
+      font-size: 22pt;
+}
+
+#events {
+    
+      font-size: 18pt;
+}
 #recentFobs div, #membersInner div {
     font-size: 15pt;
     color: white;
