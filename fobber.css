@@ -2,6 +2,7 @@
 body {
     background: black;
     font-family: Helvetica, serif;
+    color: white;
 }
 @keyframes spin {
     from {transform:rotate(0deg);}
@@ -17,21 +18,20 @@ body {
     height: 90%;
     z-index: -10;
 }
-h1, #events {
-    color: white;
-}
-}
-h1 {
-    
-      font-size: 22pt;
-}
 
-#events {
-    
-      font-size: 18pt;
+h1 {   
+    font-size: 38pt;
+    color: white;
+    padding-top: 0;
+    margin-top: 22px;
+}
+h3 {
+    font-size:  30pt;
+    margin-bottom: 10px;
+    margin-top: 24px;
 }
 #recentFobs div, #membersInner div {
-    font-size: 15pt;
+    font-size: 21pt;
     color: white;
     padding-top: 5px;
     padding-left: 2em;
@@ -43,19 +43,35 @@ h1 {
     padding-top: 0px;
     font-size: 20pt;
 }
+#recentFobs .fobtime {
+    float: right;
+    width: 65%;
+    font-style: italic;
+    padding-bottom: 5px;
+}
+#recentFobs .fobname {
+    float: left;
+    width: 100%;
+}
 #membersInner div:first-child {
     padding-top: 0px;
     font-size: 20pt;
     text-shadow: 0em 0em 0.2em yellow,   0em 0em 0.2em red,  0em 0em 0.2em yellow;
 }
-#fobs, #members {
+#fobs {
     float: right;
-
+    width: 31%;
 }
 #members {
+    float: right;
     margin-top:-21px;
 }
 #events {
-    width: 600px;
+    width: 625px;
     float: left;
+    font-size: 20pt;
+}
+#events .eventtime {
+    font-size: 21pt;
+    font-weight: bolder;
 }

@@ -87,10 +87,9 @@ function displayMembers(data){
     mainContainer.innerHTML = '';
 
     // update DOM with new fob events
-    let div;
+    let div = document.createElement("div");
     if (data.total_door_access) {
 
-        div = document.createElement("div");
         div.innerHTML = "Vetted: " + data.total_vetted + "";
         mainContainer.prepend(div);
 
@@ -99,11 +98,10 @@ function displayMembers(data){
         mainContainer.prepend(div);
 
         div = document.createElement("div");
-        div.innerHTML = "Total: " + data.total_membership + "";
+        div.innerHTML = "Total: " + (data.total_vetted + data.total_not_vetted) + "";
         mainContainer.prepend(div);
 
     } else {
-        let div = document.createElement("div");
         div.innerHTML = 'Error: ' + JSON.stringify(data);
         mainContainer.prepend(div);
     }
@@ -141,12 +139,11 @@ function displayEvents(data){
             const tmpDate = date.toDateString().split(" ");
             const eventDate =  tmpDate[0] + " " + tmpDate[1] + " " + tmpDate[2] + ", " + tmpTime;
             
-            const title = "<h3>" + 
+            const title = "<h3 class='eventname'>" + 
                     events[i].name + 
-                    " (" + 
+                    "</h3><span class='eventtime'>" + 
                     eventDate + 
-                    ")" + 
-                    "</h3> ";
+                    ": </span>";
             div.innerHTML = title + events[i].description;
             mainContainer.prepend(div);
             
@@ -178,13 +175,17 @@ function displayFobEvents(data){
 
             // create a new div, populate with handle and time, add it to the DOM
             let div = document.createElement("div");
-            div.innerHTML = data.results[i].handle + " " + timeDifference(data.results[i].time) + "";
+            div.innerHTML = "<span class='fobname'>" + 
+                    data.results[i].handle + 
+                    "</span><span class='fobtime'>" + 
+                    timeDifference(data.results[i].time) + 
+                    "</span>";
             mainContainer.prepend(div);
 
             // highlight first item with a textShadow
             if(i === (objectCount -1)){
                 // get local color let for legibility
-                let color = data.results[i].color;
+                const color = data.results[i].color;
 
                 //  if they have two colors, alternate between them by splitting the sting by comma
                 if (color.includes(',')){
@@ -203,7 +204,7 @@ function displayFobEvents(data){
         }
         refreshCount++;
     } else {
-        let div = document.createElement("div");
+        const div = document.createElement("div");
         div.innerHTML = 'Error: ' + data.status;
         mainContainer.prepend(div);
     }
@@ -222,11 +223,11 @@ function timeDifference(previous) {
     // previous is passed as epoch to the sec, not ms.  make it ms like getTime() result
     previous = previous*1000;
 
-    let msPerMinute = 60 * 1000;
-    let msPerHour = msPerMinute * 60;
-    let msPerDay = msPerHour * 24;
-    let msPerMonth = msPerDay * 30;
-    let msPerYear = msPerDay * 365;
+    const msPerMinute = 60 * 1000;
+    const msPerHour = msPerMinute * 60;
+    const msPerDay = msPerHour * 24;
+    const msPerMonth = msPerDay * 30;
+    const msPerYear = msPerDay * 365;
 
     let elapsed = current - previous;
 
@@ -256,11 +257,15 @@ let refreshCount = 1;
 // init page with initial call to getRecentFobs(), then call every 1sec with setInterval()
 cacheMembershipJson();
 getRecentFobs();
+getRecentEvents();
+getRecentMembers();
+
 window.setInterval(function(){
     getRecentFobs();
+}, 1000);
+
+window.setInterval(function(){
     getRecentMembers();
     getRecentEvents();
-}, 1000);
-window.setInterval(function(){
     cacheMembershipJson();
 }, 1000000);
