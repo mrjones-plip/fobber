@@ -88,7 +88,7 @@ function displayMembers(data){
 
     // update DOM with new fob events
     let div = document.createElement("div");
-    if (data.total_door_access) {
+    if (data.total_active_members) {
 
         div.innerHTML = "Vetted: " + data.total_vetted + "";
         mainContainer.prepend(div);
