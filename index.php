@@ -29,27 +29,35 @@ if (isset($_POST) && sizeof($_POST)>0){
 <html>
     <head>
         <title>Recent Fobs</title>
+        <!--<meta http-equiv="refresh" content="3">-->
     </head>
 
     <body>
 
-        <div id="members">
+        <div id="events">
+            <h1>Upcoming events</h1>
+            
+            <div id="content3">
+                <div class="inner" id="eventsInner"></div>
+            </div>
+
+        </div>
+
+        <div id="fobs" id="members">
+            <h1>Recent Fobs</h1>
+            <div id="content">
+                <div class="inner" id="recentFobs"></div>
+            </div>
+
             <h1>Members</h1>
             <div id="content2">
                 <div class="inner" id="membersInner"></div>
             </div>
         </div>
-
-        <div id="fobs">
-            <h1>Recent Fobs</h1>
-            <div id="content">
-                <div class="inner" id="recentFobs"></div>
-            </div>
-        </div>
         <?php echo $logoHtml ?>
 
-        <script type="text/javascript" src="fobber.js?cacheBust="<?= $cacheDefeat ?>"></script>
-        <link rel="stylesheet"  href="fobber.css?cacheBust="<?= $cacheDefeat ?>" />
+        <script type="text/javascript" src="fobber.js?cacheBust=<?= $cacheDefeat; ?>"></script>
+        <link rel="stylesheet"  href="fobber.css?cacheBust=<?=  $cacheDefeat; ?>" />
 
     </body>
 </html>

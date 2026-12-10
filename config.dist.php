@@ -4,10 +4,10 @@
 $file = 'fobbers.txt';
 
 // where to cache json
-$membersCacheFile = 'members.json';
+$membersAndEventsCacheFile = 'members_and_events.json';
 
 // remote membership location of https://github.com/synshop/ShopIdentifyer/
-$remoteMembershipUrl = 'https://membership.example.com';
+$remoteMembershipAndEventsUrl = 'https://membership.example.com';
 
 // valid fields you accept
 $requiredVars = array('user', 'handle', 'color');
