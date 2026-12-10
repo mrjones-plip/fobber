@@ -56,8 +56,8 @@ if (isset($_POST) && sizeof($_POST)>0){
         </div>
         <?php echo $logoHtml ?>
 
-        <script type="text/javascript" src="fobber.js?cacheBust="<?= $cacheDefeat ?>"></script>
-        <link rel="stylesheet"  href="fobber.css?cacheBust="<?= $cacheDefeat ?>" />
+        <script type="text/javascript" src="fobber.js?cacheBust=<?= $cacheDefeat; ?>"></script>
+        <link rel="stylesheet"  href="fobber.css?cacheBust=<?=  $cacheDefeat; ?>" />
 
     </body>
 </html>
