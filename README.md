@@ -23,7 +23,7 @@ to `config.php` and change any values you see fit:
 $file = 'fobbers.txt';
 
 // valid fields you accept
-$requiredVars = array('user', 'handle', 'color');
+$requiredVars = array('name', 'handle', 'color');
 
 // optionally include a path to logo
 $logo = null;
@@ -77,7 +77,7 @@ And then pull up a browser pointing at `localhost:8001` to test `GET` events.
 I use cURL to mimic fob `POST` events:
 
 ```bash
-curl -d "user=foo2&handle=bar&color=#000,#fff" http://localhost:8001
+curl -d "name=foo2&handle=bar&color=#000,#fff" http://localhost:8001
 ```
 
 Pull requests welcome!!
