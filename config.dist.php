@@ -15,7 +15,7 @@ $requiredVars = array('name', 'handle', 'color');
 $logo = null;
 
 // number of recent events to show
-$eventCount = 6;
+$eventCount = 20;
 
 // function you want to use to protect against command line injection and XSS
 $cleanseFunction = 'cleanse';
