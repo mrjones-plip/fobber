@@ -49,7 +49,7 @@ if (isset($_POST) && sizeof($_POST)>0){
                 <div class="inner" id="recentFobs"></div>
             </div>
 
-            <h1>Members</h1>
+            <h1 id="membersTitle">Members</h1>
             <div id="content2">
                 <div class="inner" id="membersInner"></div>
             </div>
@@ -58,6 +58,28 @@ if (isset($_POST) && sizeof($_POST)>0){
 
         <script type="text/javascript" src="fobber.js?cacheBust=<?= $cacheDefeat; ?>"></script>
         <link rel="stylesheet"  href="fobber.css?cacheBust=<?=  $cacheDefeat; ?>" />
+        
+        <script type="text/javascript">
+            // keep refresh count
+            let refreshCount = 1;
+
+            // init page with initial call to getRecentFobs(), then call every 1sec with setInterval()
+            cacheMembershipJson();
+            getRecentFobs();
+            getRecentEvents();
+            getRecentMembers();
+
+            window.setInterval(function(){
+                getRecentFobs();
+            }, 1000);
+
+            window.setInterval(function(){
+                getRecentMembers();
+                getRecentEvents();
+                cacheMembershipJson();
+            }, 1000000);
+
+        </script>
 
     </body>
 </html>

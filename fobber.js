@@ -46,7 +46,7 @@ function getRecentMembers() {
         });
 
 }
-function getRecentEvents() {
+function getRecentEvents(chars) {
 
     // huge thanks to https://howtocreateapps.com/fetch-and-display-json-html-javascript/ !!
     fetch('ajax.php?membership_and_events=1')
@@ -54,7 +54,7 @@ function getRecentEvents() {
             return response.json();
         })
         .then(function (data) {
-            displayEvents(data);
+            displayEvents(data, chars);
         })
         .catch(function (err) {
             // Ahh!  Error! Print it to the page so admins know
@@ -115,7 +115,7 @@ function displayMembers(data){
  * "total_membership":158,"total_need_onboarding":0,"total_not_vetted":36,"total_paused":64,"total_vetted":58}
  */
 
-function displayEvents(data){
+function displayEvents(data, chars){
     // erase prior fobs
     const mainContainer = document.getElementById("eventsInner");
     mainContainer.innerHTML = '';
@@ -138,13 +138,15 @@ function displayEvents(data){
             tmpTime = tmpTime[1].split(":")[0] + ":" + tmpTime[1].split(":")[1] + " " + tmpTime[2];
             const tmpDate = date.toDateString().split(" ");
             const eventDate =  tmpDate[0] + " " + tmpDate[1] + " " + tmpDate[2] + ", " + tmpTime;
+            const descr = events[i].description;
             
             const title = "<h3 class='eventname'>" + 
                     events[i].name + 
                     "</h3><span class='eventtime'>" + 
                     eventDate + 
                     ": </span>";
-            div.innerHTML = title + events[i].description;
+           
+            div.innerHTML = title + getEventDescr(descr, chars);
             mainContainer.prepend(div);
             
         }
@@ -154,6 +156,14 @@ function displayEvents(data){
         let div = document.createElement("div");
         div.innerHTML = 'Error: ' + JSON.stringify(data);
         mainContainer.prepend(div);
+    }
+}
+
+function getEventDescr(descr, chars){
+    if(descr.length > chars){
+        return descr.substring(0, chars) + "...";
+    } else {
+        return descr;
     }
 }
 
@@ -251,21 +261,3 @@ function timeDifference(previous) {
     }
 }
 
-// keep refresh count
-let refreshCount = 1;
-
-// init page with initial call to getRecentFobs(), then call every 1sec with setInterval()
-cacheMembershipJson();
-getRecentFobs();
-getRecentEvents();
-getRecentMembers();
-
-window.setInterval(function(){
-    getRecentFobs();
-}, 1000);
-
-window.setInterval(function(){
-    getRecentMembers();
-    getRecentEvents();
-    cacheMembershipJson();
-}, 1000000);

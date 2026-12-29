@@ -16,6 +16,8 @@ $logo = null;
 
 // number of recent events to show
 $eventCount = 20;
+$eventChars = 150;
+
 
 // function you want to use to protect against command line injection and XSS
 $cleanseFunction = 'cleanse';
